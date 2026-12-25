@@ -1,0 +1,53 @@
+{
+  "name": "tactical-bot-core",
+  "version": "0.1.0",
+  "description": "Engine-agnostic tactical game AI core: terrain feature grids, fog-of-war influence maps, zero-GC role-weighted A*, context steering, threat window tracking, and deterministic reaction queues.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "docs"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/clement10601/tactical-bot-core.git"
+  },
+  "homepage": "https://github.com/clement10601/tactical-bot-core#readme",
+  "bugs": {
+    "url": "https://github.com/clement10601/tactical-bot-core/issues"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run --maxWorkers=1",
+    "demo": "tsc -p tsconfig.demo.json && node dist-demo/examples/ascii-routing-cli.js",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "keywords": [
+    "game-ai",
+    "pathfinding",
+    "influence-map",
+    "context-steering",
+    "utility-ai",
+    "astar",
+    "deterministic",
+    "typescript"
+  ],
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "vitest": "^5.1.2"
+  }
+}
